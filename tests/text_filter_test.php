@@ -24,19 +24,23 @@ namespace filter_textsubstitute;
  * @copyright   2023 Your Name <you@example.com>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\filter_textsubstitute\text_filter::class)]
 final class text_filter_test extends \advanced_testcase {
 
     /**
      * Check that search terms are substituted with another given term when filtered.
      *
-     * @param string $text Original text
-     * @param string $filteredtextpattern Text after applying filter
-     * @dataProvider filter_textsubstitute_provider
+     * @param string $searchterm Term to search for
+     * @param string $substituteterm Term to use instead
+     * @param string $formats Formats the filter applies to
+     * @param int $originalformat Format of the input text
+     * @param string $inputtext Original text
+     * @param string $expectedtext Text after applying the filter
      *
-     * @covers ::filter()
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('filter_textsubstitute_provider')]
     public function test_filter_textsubstitute(
-            $searchterm, $substituteterm, $formats, $originalformat, $inputtext, $expectedtext): void {
+        $searchterm, $substituteterm, $formats, $originalformat, $inputtext, $expectedtext): void {
         $this->resetAfterTest(true);
         $this->setAdminUser();
 
